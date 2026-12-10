@@ -1,0 +1,29 @@
+version: 0.1.0
+zig: 0.17.1
+abi: 1
+
+repos:
+  holotheca-spec:
+    tag: v0.1.0
+    kind: contract
+  holotheca-platform:
+    tag: v0.1.0
+    kind: c-library
+  holotheca-core:
+    tag: v0.1.0
+    kind: c-library
+  holotheca-sdk:
+    tag: v0.1.0
+    kind: sdk
+  holotheca-driver-paged:
+    tag: v0.1.0
+    kind: plugin
+  holotheca-query-text:
+    tag: v0.1.0
+    kind: plugin
+  holotheca-cli:
+    tag: v0.1.0
+    kind: executable
+  holotheca-conformance:
+    tag: v0.1.0
+    kind: test-harness
