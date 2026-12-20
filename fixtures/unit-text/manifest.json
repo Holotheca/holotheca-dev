@@ -1,0 +1,17 @@
+{
+  "id": "unit-text",
+  "kind": "unit",
+  "version": "0.1.0",
+  "driver": "query-text",
+  "payload": "payload.txt",
+  "assertions": [
+    {
+      "query": { "op": "filter", "needle": "abc", "text": "abc abc" },
+      "expect": { "count": 2 }
+    },
+    {
+      "query": { "op": "filter", "needle": "zzz", "text": "abc abc" },
+      "expect": { "count_at_most": 0 }
+    }
+  ]
+}

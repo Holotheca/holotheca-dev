@@ -3,5 +3,19 @@
   "kind": "unit",
   "version": "0.1.0",
   "driver": "driver-paged",
-  "payload": "payload/pages.tsv"
+  "payload": "payload/pages.tsv",
+  "assertions": [
+    {
+      "query": { "op": "get_page", "page": 1 },
+      "expect": { "text_prefix": "第一页" }
+    },
+    {
+      "query": { "op": "get_page", "page": 2 },
+      "expect": { "text_contains": "abc" }
+    },
+    {
+      "query": { "op": "get_page", "page": 99 },
+      "expect": { "error": "page not found" }
+    }
+  ]
 }

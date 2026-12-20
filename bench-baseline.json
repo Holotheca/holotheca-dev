@@ -1,0 +1,8 @@
+﻿{
+    "date":  "2026-12-11",
+    "zig":  "0.17.1",
+    "build":  "ReleaseFast",
+    "get_page_ns":  41,
+    "filter_ns":  86185,
+    "filter_mib_s":  725.2
+}

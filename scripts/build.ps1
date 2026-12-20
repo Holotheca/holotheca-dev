@@ -1,48 +1,45 @@
 # SPDX-License-Identifier: Apache-2.0
-# Build the first Holotheca vertical slice with Zig 0.17.1 + C.
-$ErrorActionPreference = 'Continue'
+# Build the vertical slice by asking each repo to build itself, then assemble
+# the artifacts into .work/build. This is ADR-0002 clause 7 in action: no repo
+# is compiled "from the outside"; the dev script only sequences and copies.
+$ErrorActionPreference = 'Stop'
 
-$repos = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-$root = Split-Path -Parent $repos
+$dev = Split-Path -Parent $PSScriptRoot        # ...\repos\holotheca-dev
+$repos = Split-Path -Parent $dev               # ...\repos
+$root = Split-Path -Parent $repos              # workspace
 $build = Join-Path $root '.work\build'
 New-Item -ItemType Directory -Force -Path $build | Out-Null
 
-$spec = Join-Path $repos 'holotheca-spec\include'
-$platformInc = Join-Path $repos 'holotheca-platform\include'
-$coreInc = Join-Path $repos 'holotheca-core\include'
-
-Write-Host '== platform =='
-& zig cc -fno-sanitize=all -c (Join-Path $repos 'holotheca-platform\src\platform.c') `
-    -I $platformInc -o (Join-Path $build 'platform.o')
-if ($LASTEXITCODE -ne 0) { throw 'platform compile failed' }
-& zig ar rcs (Join-Path $build 'libplatform.a') (Join-Path $build 'platform.o')
-if ($LASTEXITCODE -ne 0) { throw 'platform archive failed' }
-
-Write-Host '== core =='
-& zig cc -fno-sanitize=all -c (Join-Path $repos 'holotheca-core\src\core.c') `
-    -I $spec -I $platformInc -I $coreInc -o (Join-Path $build 'core.o')
-if ($LASTEXITCODE -ne 0) { throw 'core compile failed' }
-& zig ar rcs (Join-Path $build 'libcore.a') (Join-Path $build 'core.o')
-if ($LASTEXITCODE -ne 0) { throw 'core archive failed' }
-
-Write-Host '== plugins =='
-Push-Location $build
-try {
-    & zig build-lib (Join-Path $repos 'holotheca-driver-paged\src\paged.zig') `
-        --name paged -dynamic -O ReleaseSmall
-    if ($LASTEXITCODE -ne 0) { throw 'paged plugin build failed' }
-
-    & zig build-lib (Join-Path $repos 'holotheca-query-text\src\text.zig') `
-        --name text -dynamic -O ReleaseSmall
-    if ($LASTEXITCODE -ne 0) { throw 'text plugin build failed' }
-
-    Write-Host '== cli =='
-    & zig build-exe (Join-Path $repos 'holotheca-cli\src\main.zig') `
-        --name holotheca -O ReleaseSmall -L $build -lcore -lplatform -lc
-    if ($LASTEXITCODE -ne 0) { throw 'cli build failed' }
-} finally {
-    Pop-Location
+function Invoke-RepoBuild([string]$name) {
+    $dir = Join-Path $repos $name
+    Write-Host ("== {0} ==" -f $name)
+    Push-Location $dir
+    try {
+        & zig build
+        if ($LASTEXITCODE -ne 0) { throw "$name build failed" }
+    }
+    finally {
+        Pop-Location
+    }
 }
 
-Write-Host "built: $build"
+Invoke-RepoBuild 'holotheca-spec'
+Invoke-RepoBuild 'holotheca-platform'
+Invoke-RepoBuild 'holotheca-core'
+Invoke-RepoBuild 'holotheca-driver-paged'
+Invoke-RepoBuild 'holotheca-driver-dir'
+Invoke-RepoBuild 'holotheca-driver-table'
+Invoke-RepoBuild 'holotheca-query-align'
+Invoke-RepoBuild 'holotheca-query-text'
+Invoke-RepoBuild 'holotheca-cli'
+
+Copy-Item (Join-Path $repos 'holotheca-cli\zig-out\bin\holotheca.exe') $build -Force
+Copy-Item (Join-Path $repos 'holotheca-driver-paged\zig-out\bin\paged.dll') $build -Force
+New-Item -ItemType Directory -Force -Path (Join-Path $build 'extra') | Out-Null
+Copy-Item (Join-Path $repos 'holotheca-driver-dir\zig-out\bin\dir.dll') (Join-Path $build 'extra') -Force
+Copy-Item (Join-Path $repos 'holotheca-driver-table\zig-out\bin\table.dll') (Join-Path $build 'extra') -Force
+Copy-Item (Join-Path $repos 'holotheca-query-align\zig-out\bin\align.dll') (Join-Path $build 'extra') -Force
+Copy-Item (Join-Path $repos 'holotheca-query-text\zig-out\bin\text.dll') $build -Force
+
+Write-Host "assembled: $build"
 Get-ChildItem $build | Select-Object Name, Length
