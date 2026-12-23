@@ -10,7 +10,7 @@ updated: 2026-12-23
 repos:
   holotheca-spec:
     kind: contract
-    commit: 710366baff0a9d4fa1019235fc13fbe0c0555b81
+    commit: efc52d88c42107dbcec0b6e37e62451028913278
   holotheca-platform:
     kind: c-library
     commit: cf555932b5da5c1d94cbbe186193545d88015d29
@@ -40,7 +40,7 @@ repos:
     commit: 9f26851d98e4d19353d0d4c1f84da2da8998437a
   holotheca-conformance:
     kind: test-harness
-    commit: a489f4f382e082545243613d39bfc68a2d009914
+    commit: 7c0767c08158acdb2b7443ca030162f570a72920
   holotheca-components-base:
     kind: components
     commit: ffc2ff84c13dbd47d0a9b1a78ef11693c5d46af2

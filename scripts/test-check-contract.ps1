@@ -12,8 +12,8 @@
 #     old build cache.
 #
 # Run from any shell (both Windows PowerShell 5.1 and pwsh 7 are supported):
-#   powershell.exe -NoProfile -File repos/holotheca-dev/scripts/test-check-contract.ps1 -WorkRoot .work/m45/WP07/attempt-1/f05-gate-ps51
-#   pwsh.exe -NoProfile -File repos/holotheca-dev/scripts/test-check-contract.ps1 -WorkRoot .work/m45/WP07/attempt-1/f05-gate-pwsh7
+#   powershell.exe -NoProfile -File repos/holotheca-dev/scripts/test-check-contract.ps1 -WorkRoot .work/contract-ps51
+#   pwsh.exe -NoProfile -File repos/holotheca-dev/scripts/test-check-contract.ps1 -WorkRoot .work/contract-pwsh7
 param(
     [string]$WorkRoot = '',
     [string]$SourceRoot = '',

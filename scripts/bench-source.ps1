@@ -5,8 +5,8 @@
 # never changed; this script only measures opt-in pilot arms against baseline.
 #
 #   pwsh -NoProfile -File repos/holotheca-dev/scripts/bench-source.ps1 `
-#     -Cli .work/m45/WP08/attempt-1/build/cli-iter14/out/bin/holotheca.exe `
-#     -Cold 3 -Warm 15 -Out .work/m45/WP08/attempt-1/H06/product-bench.tsv
+#     -Cli .work/build/holotheca.exe `
+#     -Cold 3 -Warm 15 -Out .work/product-bench.tsv
 param(
     [Parameter(Mandatory = $true)][string]$Cli,
     [string]$Root = '',
