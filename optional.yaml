@@ -1,0 +1,9 @@
+# Optional source prototypes. These are excluded from the core build.
+version: 0.3.0
+repos:
+  holotheca-driver-zim:
+    kind: zim-reader
+    commit: a7fc0b2151929e670aaf184397172ba0fd57e06d
+  holotheca-query-duckdb:
+    kind: analysis-bridge
+    commit: a1a3576c1a0e1b8f6306266654f3203e18e0193d

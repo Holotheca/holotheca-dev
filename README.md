@@ -4,23 +4,44 @@ Holotheca provides a command-line host and plugins for reading, searching and
 packaging collections of documents and tables. This repository pins the
 component repositories and provides the build and integration scripts.
 
-## Get v0.2.0
+## Build v0.3.0 on Windows
 
-Download the [Windows x64 package or complete source workspace](https://github.com/Holotheca/holotheca-dev/releases/tag/v0.2.0).
-The Windows package includes a sample unit. Extract the archive and run
-the following command from its directory in PowerShell.
+Start in an empty directory with Git, PowerShell and Zig 0.17.1. Clone the
+workspace and its twelve dependencies at the pinned revisions.
 
 ~~~powershell
-.\holotheca.exe demo .\unit-demo .\plugins.lock
+git clone --branch v0.3.0 --depth 1 https://github.com/Holotheca/holotheca-dev.git repos/holotheca-dev
+Get-Content repos/holotheca-dev/repos.yaml | ForEach-Object {
+    if ($_ -match '^  (holotheca-[a-z-]+):$') { $repo = $Matches[1] }
+    if ($_ -match '^    commit: ([a-f0-9]{40})$') {
+        $pin = $Matches[1]
+        git clone --branch v0.3.0 --depth 1 "https://github.com/Holotheca/$repo.git" "repos/$repo"
+        if ($LASTEXITCODE -ne 0 -or (git -C "repos/$repo" rev-parse HEAD) -ne $pin) {
+            throw "Checkout failed or unexpected revision for $repo"
+        }
+    }
+}
 ~~~
 
-For a source build, extract the complete workspace archive and run the
-quick start commands below from the directory containing the repos folder.
-GitHub's automatic source archives for this repository contain only the
-integration scripts and fixtures. For Git checkouts, clone each repository
-listed in [repos.yaml](repos.yaml) alongside this one at the v0.2.0 tag.
-See the [CLI guide](https://github.com/Holotheca/holotheca-cli/blob/v0.2.0/README.md)
-for additional commands.
+For a complete source workspace, start with the quick start commands below.
+GitHub's automatic source archive contains only this integration repository.
+
+## Query a file
+
+After building, try this read-only query on a small local CSV file.
+
+~~~powershell
+@('title,city', 'Atlas,London', 'Gazette,Paris', 'Journal,Paris') |
+    Set-Content -Encoding ascii -NoClobber -LiteralPath .\books.csv
+.\.work\build\holotheca.exe sql .\books.csv "SELECT city, COUNT(*) AS total FROM books GROUP BY city ORDER BY city"
+~~~
+
+The counts are 1 for London and 2 for Paris.
+See the [release notes](CHANGELOG.md), [SQL reference](https://github.com/Holotheca/holotheca-spec/blob/v0.3.0/docs/query-v1.md)
+and [CLI guide](https://github.com/Holotheca/holotheca-cli/blob/v0.3.0/README.md).
+The [ZIM reader](https://github.com/Holotheca/holotheca-driver-zim/tree/v0.3.0)
+and [DuckDB bridge](https://github.com/Holotheca/holotheca-query-duckdb/tree/v0.3.0)
+are optional experiments. Their revisions are recorded in [optional.yaml](optional.yaml).
 
 ## Layout
 
@@ -67,13 +88,11 @@ plugin[1] {"id":"query-text",...}
 - C compiler: `zig cc` (used for the C platform/core objects)
 - Windows target: `x86_64-windows-gnu`
 
-## Current slice
+## Runtime
 
-- C ABI v1: `holotheca-spec/include/holotheca/plugin.h`
-- Runtime plugin loading: `holotheca-platform` + `holotheca-core`
-- Two real plugins: `driver-paged`, `query-text`
-- CLI: `holotheca demo|plugins|query`
-- End-to-end fixture: `fixtures/unit-demo`
+The host uses plugin ABI 4. The demo loads the paged driver and text query
+plugin. Directory, table and alignment plugins are also built. The native
+file query engine reads Holobundle v1 directly.
 
 ## Release tooling (M2b, plan section 6)
 
@@ -108,11 +127,11 @@ returns non-zero when one is missing or moved.
 .\repos\holotheca-dev\scripts\write-candidate.ps1 -Out .work\release\dev.json
 
 # release candidate: pins, clean trees, toolchain and digests; tags optional
-.\repos\holotheca-dev\scripts\write-candidate.ps1 -Kind release-candidate -Tag v0.1.0
+.\repos\holotheca-dev\scripts\write-candidate.ps1 -Kind release-candidate -Tag v0.3.0
 .\repos\holotheca-dev\scripts\check-release.ps1 -Manifest .work\release\release-candidate-<stamp>.json
 
 # formal release: every target tag must resolve, cold start and signing must be verified
-.\repos\holotheca-dev\scripts\check-release.ps1 -Tag v0.1.0 -Kind formal-release
+.\repos\holotheca-dev\scripts\check-release.ps1 -Tag v0.3.0 -Kind formal-release
 
 # evidence that the gate classifies every tag outcome correctly
 .\repos\holotheca-dev\scripts\test-release-gate.ps1
