@@ -1,3 +1,29 @@
+# Holotheca v0.4.1
+
+This patch corrects source row positions and synonym rule attribution in search results.
+
+## What changed
+
+- Multi-source and native synonym search now report the original zero-based row index even when earlier rows contain NULL text. Grouped results and cached results keep the same source positions.
+- Native synonym search preserves full rule IDs, including commas, quotes and backslashes. Long attribution lists retain every distinct contributing ID and the strongest weight. Equivalent rules count as one alternative.
+
+## Upgrading
+
+Replace the Windows CLI and restart multi-source queries from page one. Discard saved offsets and page tokens. The new v5 snapshots reject earlier tokens. The v3 source cache is rebuilt on demand. Existing Holobundle files and plugin ABI 4 remain compatible.
+
+If you saved v0.4.0 search results from columns containing NULL values, rerun those searches before relying on row positions. Recheck saved synonym attributions if you use them for auditing.
+
+## Downloads
+
+- `holotheca-v0.4.1-windows-x86_64.zip` contains the updated CLI, eight plugins, example data and locks.
+- `holotheca-v0.4.1-source.zip` contains all 18 repositories. GitHub's automatic source archives contain only the integration repository.
+- `holotheca-v0.4.1-zim-windows-x86_64.zip` contains the optional experimental ZIM reader and SQL driver.
+- `SHA256SUMS` lists the digests of all three ZIP files.
+
+The Windows packages and plugin locks are unsigned. The plugin and ZIM binaries are unchanged from v0.4.0. No trained models or complete language dictionaries are bundled. Broader retrieval quality and resource exhaustion tests remain open. An early Windows Ctrl+Break interruption can exit before the CLI prints a diagnostic. Check the exit status before using results.
+
+[CLI guide](https://github.com/Holotheca/holotheca-cli/blob/v0.4.1/README.md) · [Query reference](https://github.com/Holotheca/holotheca-spec/blob/v0.4.1/docs/query-v1.md)
+
 # Holotheca v0.4.0
 
 Find matching passages in local Holobundles and trace each result back to its source. Use `search text` for one file or `search sources` for a manifest of files. The native search engine runs without a server or a model.

@@ -4,25 +4,25 @@ Holotheca provides a command-line host and plugins for reading, searching and
 packaging collections of documents and tables. This repository pins the
 component repositories and provides the build and integration scripts.
 
-[Download v0.4.0 for Windows or get the complete source](https://github.com/Holotheca/holotheca-dev/releases/tag/v0.4.0).
+[Download v0.4.1 for Windows or get the complete source](https://github.com/Holotheca/holotheca-dev/releases/tag/v0.4.1).
 
 Use `search text` to rank passages in one file and `search sources` to
 search a collection. The Windows ZIP includes a small example and optional
 synonym, Pinyin and vector plugins. The [search tools](tools/search/README.md)
 describe how to use local model files for hybrid retrieval.
 
-## Build v0.4.0 on Windows
+## Build v0.4.1 on Windows
 
 Start in an empty directory with Git, PowerShell and Zig 0.17.1. Clone the
 workspace and its twelve dependencies at the pinned revisions.
 
 ~~~powershell
-git clone --branch v0.4.0 --depth 1 https://github.com/Holotheca/holotheca-dev.git repos/holotheca-dev
+git clone --branch v0.4.1 --depth 1 https://github.com/Holotheca/holotheca-dev.git repos/holotheca-dev
 Get-Content repos/holotheca-dev/repos.yaml | ForEach-Object {
     if ($_ -match '^  (holotheca-[a-z-]+):$') { $repo = $Matches[1] }
     if ($_ -match '^    commit: ([a-f0-9]{40})$') {
         $pin = $Matches[1]
-        git clone --branch v0.4.0 --depth 1 "https://github.com/Holotheca/$repo.git" "repos/$repo"
+        git clone --branch v0.4.1 --depth 1 "https://github.com/Holotheca/$repo.git" "repos/$repo"
         if ($LASTEXITCODE -ne 0 -or (git -C "repos/$repo" rev-parse HEAD) -ne $pin) {
             throw "Checkout failed or unexpected revision for $repo"
         }
@@ -44,10 +44,10 @@ After building, try this read-only query on a small local CSV file.
 ~~~
 
 The counts are 1 for London and 2 for Paris.
-See the [release notes](CHANGELOG.md), [SQL reference](https://github.com/Holotheca/holotheca-spec/blob/v0.4.0/docs/query-v1.md)
-and [CLI guide](https://github.com/Holotheca/holotheca-cli/blob/v0.4.0/README.md).
-The [ZIM reader](https://github.com/Holotheca/holotheca-driver-zim/tree/v0.4.0)
-and [DuckDB bridge](https://github.com/Holotheca/holotheca-query-duckdb/tree/v0.4.0)
+See the [release notes](CHANGELOG.md), [SQL reference](https://github.com/Holotheca/holotheca-spec/blob/v0.4.1/docs/query-v1.md)
+and [CLI guide](https://github.com/Holotheca/holotheca-cli/blob/v0.4.1/README.md).
+The [ZIM reader](https://github.com/Holotheca/holotheca-driver-zim/tree/v0.4.1)
+and [DuckDB bridge](https://github.com/Holotheca/holotheca-query-duckdb/tree/v0.4.1)
 are optional experiments. Their revisions are recorded in [optional.yaml](optional.yaml).
 
 ## Layout
@@ -134,11 +134,11 @@ returns non-zero when one is missing or moved.
 .\repos\holotheca-dev\scripts\write-candidate.ps1 -Out .work\release\dev.json
 
 # release candidate: pins, clean trees, toolchain and digests; tags optional
-.\repos\holotheca-dev\scripts\write-candidate.ps1 -Kind release-candidate -Tag v0.4.0
+.\repos\holotheca-dev\scripts\write-candidate.ps1 -Kind release-candidate -Tag v0.4.1
 .\repos\holotheca-dev\scripts\check-release.ps1 -Manifest .work\release\release-candidate-<stamp>.json
 
 # formal release: every target tag must resolve, cold start and signing must be verified
-.\repos\holotheca-dev\scripts\check-release.ps1 -Tag v0.4.0 -Kind formal-release
+.\repos\holotheca-dev\scripts\check-release.ps1 -Tag v0.4.1 -Kind formal-release
 
 # evidence that the gate classifies every tag outcome correctly
 .\repos\holotheca-dev\scripts\test-release-gate.ps1

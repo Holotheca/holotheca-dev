@@ -1,5 +1,5 @@
 # Optional plugins and source prototypes. These are excluded from the core build.
-version: 0.4.0
+version: 0.4.1
 repos:
   holotheca-driver-zim:
     kind: zim-reader

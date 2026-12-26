@@ -1,6 +1,6 @@
 # Optional search tools
 
-Use the Windows CLI from [v0.4.0](https://github.com/Holotheca/holotheca-dev/releases/tag/v0.4.0) or build it from source. To build a single optional operator from the complete source tree, enter its repository under `repos/` and run `zig build -Doptimize=ReleaseFast`. The SDK and specification must be sibling repositories. Use the matching plugin lock from the Windows package only with its original binary.
+Use the Windows CLI from [v0.4.1](https://github.com/Holotheca/holotheca-dev/releases/tag/v0.4.1) or build it from source. To build a single optional operator from the complete source tree, enter its repository under `repos/` and run `zig build -Doptimize=ReleaseFast`. The SDK and specification must be sibling repositories. Use the matching plugin lock from the Windows package only with its original binary.
 
 ## Local semantic queries
 
