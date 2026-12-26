@@ -1,16 +1,16 @@
-# Holotheca v0.3.0 workspace. Each dependency is pinned by commit.
+# Holotheca v0.4.0 workspace. Each dependency is pinned by commit.
 # Run scripts/check-pins.ps1 to verify the local checkouts.
 
-version: 0.3.0
+version: 0.4.0
 state: committed
 zig: 0.17.1
 abi: 4
-updated: 2026-12-23
+updated: 2026-12-26
 
 repos:
   holotheca-spec:
     kind: contract
-    commit: efc52d88c42107dbcec0b6e37e62451028913278
+    commit: d06aebc74263425bf25fb5240792dc9d79034eb7
   holotheca-platform:
     kind: c-library
     commit: cf555932b5da5c1d94cbbe186193545d88015d29
@@ -37,12 +37,12 @@ repos:
     commit: d4e085a2e52573e07b4f718a6f8ea0ff8ba9d070
   holotheca-cli:
     kind: executable
-    commit: 9f26851d98e4d19353d0d4c1f84da2da8998437a
+    commit: 17363f1b9baabb5a738dcd55192c61adc64d562c
   holotheca-conformance:
     kind: test-harness
     commit: 7c0767c08158acdb2b7443ca030162f570a72920
   holotheca-components-base:
     kind: components
-    commit: ffc2ff84c13dbd47d0a9b1a78ef11693c5d46af2
+    commit: ed907af9f99295a17319b0c8a4a8a6cc237e3980
 # holotheca-dev (this repository) is not pinned: repos.yaml lives inside it,
 # so a self-pin would be circular. The workspace commit is whatever you checked out.

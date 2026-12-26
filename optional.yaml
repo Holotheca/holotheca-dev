@@ -1,5 +1,5 @@
-# Optional source prototypes. These are excluded from the core build.
-version: 0.3.0
+# Optional plugins and source prototypes. These are excluded from the core build.
+version: 0.4.0
 repos:
   holotheca-driver-zim:
     kind: zim-reader
@@ -7,3 +7,12 @@ repos:
   holotheca-query-duckdb:
     kind: analysis-bridge
     commit: a1a3576c1a0e1b8f6306266654f3203e18e0193d
+  holotheca-query-synonym:
+    kind: plugin
+    commit: c205fe1ce44b5b3d0a96c711fb69b70a1282ea19
+  holotheca-query-pinyin:
+    kind: plugin
+    commit: 897e981f8401897414f3779808084e8a08fbc40c
+  holotheca-query-semantic:
+    kind: plugin
+    commit: 60888ad159483ec165082c89c4e92899bccf10d2

@@ -1,3 +1,34 @@
+# Holotheca v0.4.0
+
+Find matching passages in local Holobundles and trace each result back to its source. Use `search text` for one file or `search sources` for a manifest of files. The native search engine runs without a server or a model.
+
+## What's new
+
+- Rank text with BM25. Request snippets, highlights, phrase counts and evidence in original UTF-8 byte coordinates.
+- Compare Unicode text with NFC or compatibility folding. Use local mapping tables for regional variants, or match complete tokens with bounded edit distance.
+- Search across sources with global ranking, explicit partial results and an optional per-source cache. Restart from the first page after an interruption or an upgrade. Discard old tokens and offsets.
+- Expand synonyms, search by Pinyin or rank vectors with optional ABI 4 plugins. Equivalent synonym rules use the highest matching weight. The native and plugin paths preserve rule attribution.
+- Use the optional Python tools for offline embedding and reciprocal rank fusion. Supply your own licensed model and language resources.
+
+## Downloads
+
+| File | Contents |
+| --- | --- |
+| `holotheca-v0.4.0-windows-x86_64.zip` | Unsigned Windows CLI, five existing plugins, three optional search plugins, locks and small examples |
+| `holotheca-v0.4.0-source.zip` | All 18 repositories at the published revisions, with the workspace under `repos/` |
+| `holotheca-v0.4.0-zim-windows-x86_64.zip` | Optional experimental ZIM reader and SQL driver |
+| `SHA256SUMS` | SHA-256 digests of the three archives |
+
+Verify each archive before extracting. GitHub's automatic source archives contain only the integration repository. Use the complete source ZIP to build offline.
+
+## Compatibility and limits
+
+Holobundle v1 and plugin ABI 4 are unchanged. Existing C callers can keep using `HoloQueryOptions`. The versioned `HoloQueryOptionsV2` entry point adds scan limits.
+
+The Windows packages and locks are unsigned. The broader search evaluation is still open, including independent graded relevance judgments, unanswerable queries, full-scale performance and resource exhaustion tests. The sample tables illustrate the formats and have limited coverage. The Pinyin plugin requires strict tone input. Semantic index construction uses unique integer keys and rejects oversized segments. The optional ZIM package does not include libzim or Xapian.
+
+[CLI guide](https://github.com/Holotheca/holotheca-cli/blob/v0.4.0/README.md) · [Query reference](https://github.com/Holotheca/holotheca-spec/blob/v0.4.0/docs/query-v1.md) · [Search tools](https://github.com/Holotheca/holotheca-dev/tree/v0.4.0/tools/search)
+
 # Holotheca v0.3.0
 
 Query existing Holobundle v1 files directly from the command line. No database

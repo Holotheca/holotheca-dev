@@ -1,0 +1,19 @@
+{
+  "model_id": "Xenova/bge-small-zh-v1.5",
+  "revision": "75c43b069aac4d136ba6bc1122f995fedcfd2781",
+  "model_sha256": "69a0b846f4f116b5e6aabf9546ea6754d02264f3211a13a1bd69b31b8040749a",
+  "tokenizer_sha256": "48cea5d44424912a6fd1ea647bf4fe50b55ab8b1e5879c3275f80e339e8fae26",
+  "base_revision": "7999e1d3359715c523056ef9478215996d62a620",
+  "max_length": 512,
+  "query_prefix": "为这个句子生成表示以用于检索相关文章：",
+  "document_prefix": "",
+  "pooling": "CLS",
+  "normalize": "L2",
+  "dimension": 512,
+  "backend": "onnxruntime 1.20.1 CPU",
+  "dtype": "float32",
+  "batch_size": 4,
+  "truncation": "reject",
+  "intra_op": 2,
+  "inter_op": 1
+}
